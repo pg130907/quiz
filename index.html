@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proctor — Knowledge Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <!-- ===================== SCREEN 1 : SETUP ===================== -->
+  <section id="screen-setup" class="screen screen--active">
+    <div class="setup-card">
+
+      <div class="brand">
+        <span class="brand-mark">§</span>
+        <div>
+          <p class="brand-name">PROCTOR</p>
+          <p class="brand-sub">a quiet little test of what you know</p>
+        </div>
+      </div>
+
+      <h1 class="setup-title">Set the terms<br><em>before you begin.</em></h1>
+
+      <div class="field-row">
+     
+
+        <label class="field" for="select-difficulty">
+          <span class="field-label">Difficulty</span>
+          <select id="select-difficulty">
+            <option value="">Mixed</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field" for="select-amount">
+          <span class="field-label">Number of questions</span>
+          <select id="select-amount">
+            <option value="5">5 questions</option>
+            <option value="10" selected>10 questions</option>
+            <option value="15">15 questions</option>
+            <option value="20">20 questions</option>
+          </select>
+        </label>
+
+        <label class="field" for="select-mode">
+          <span class="field-label">Scoring mode</span>
+          <select id="select-mode">
+            <option value="standard">Standard — no penalties</option>
+            <option value="strict">Strict — negative marking + speed bonus</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="mode-note" id="mode-note">
+        Correct answers earn marks. Nothing is taken away for a wrong guess.
+      </div>
+
+      <button id="btn-start" class="btn-primary">
+        <span>Begin assessment</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="setup-footnote">Questions are drawn live from the Open Trivia Database. Some categories may return fewer items than requested — the assessment will adjust automatically.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 2 : LOADING ===================== -->
+  <section id="screen-loading" class="screen">
+    <div class="loading-block">
+      <div class="loading-bar"><div class="loading-bar__fill"></div></div>
+      <p class="loading-text">Drawing questions from the bank…</p>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3 : QUIZ ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-frame">
+
+      <div class="quiz-topbar">
+        <div class="quiz-meta">
+          <span class="quiz-count"><span id="q-current">1</span> / <span id="q-total">10</span></span>
+          <span class="quiz-category" id="q-category">General Knowledge</span>
+        </div>
+        <div class="quiz-score">
+          <span class="quiz-score-label">Score</span>
+          <span class="quiz-score-value" id="running-score">0</span>
+        </div>
+      </div>
+
+      <div class="timer-track">
+        <div class="timer-track__fill" id="timer-fill"></div>
+      </div>
+      <div class="timer-readout" id="timer-readout">20s</div>
+
+      <div class="progress-dots" id="progress-dots"></div>
+
+      <div class="question-card" id="question-card">
+        <div class="question-tags">
+          <span class="tag" id="q-type-tag">Single answer</span>
+          <span class="tag tag--difficulty" id="q-difficulty-tag">medium</span>
+        </div>
+        <h2 class="question-text" id="question-text">Loading question…</h2>
+        <p class="question-hint" id="question-hint">Choose one option.</p>
+
+        <div class="options" id="options-container"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="btn-submit" class="btn-primary btn-primary--wide" disabled>
+          <span>Lock in answer</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 4 : RESULTS ===================== -->
+  <section id="screen-results" class="screen">
+    <div class="results-frame">
+
+      <div class="results-headline">
+        <p class="results-eyebrow" id="results-eyebrow">ASSESSMENT COMPLETE</p>
+        <h1 class="results-score" id="results-score-display">24<span class="results-score-max">/ 30</span></h1>
+        <p class="results-message" id="results-message">Good work.</p>
+      </div>
+
+      <div class="results-stats">
+        <div class="stat-block">
+          <span class="stat-value" id="stat-percent">80%</span>
+          <span class="stat-label">Score</span>
+        </div>
+        <div class="stat-block stat-block--correct">
+          <span class="stat-value" id="stat-correct">8</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat-block stat-block--incorrect">
+          <span class="stat-value" id="stat-incorrect">2</span>
+          <span class="stat-label">Incorrect</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-value" id="stat-avgtime">7.4s</span>
+          <span class="stat-label">Avg. time</span>
+        </div>
+      </div>
+
+      <div class="marksheet">
+        <div class="marksheet-header">
+          <span>Marksheet</span>
+          <span>±</span>
+        </div>
+        <div class="marksheet-body" id="marksheet-body">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-review" class="btn-secondary">Review answers</button>
+        <button id="btn-retry" class="btn-primary">
+          <span>Take another</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 5 : REVIEW ===================== -->
+  <section id="screen-review" class="screen">
+    <div class="review-frame">
+      <div class="review-header">
+        <h2>Answer review</h2>
+        <button id="btn-back-results" class="btn-text">← Back to summary</button>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </section>
+
+  <!-- toast for errors -->
+  <div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
